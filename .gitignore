@@ -1,0 +1,13 @@
+# R and RStudio
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+# Word lock files created while the report is open
+~$*.docx
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
