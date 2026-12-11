@@ -14,7 +14,7 @@ Is there a correlation between popular interest in cannabis as a treatment for a
 | Dependent variable | `popular interest` (number of Google search results) | Ratio |
 | Independent variable | `evidence score` (0 = harmful, 1 = no/insufficient evidence, 6 = strong) | Ordinal |
 
-Test: chosen with the module's decision tree once the distribution of the dependent variable has been checked; two-sided, alpha = 0.05.
+Test: Spearman's rank correlation, two-sided, alpha = 0.05. The histogram (Figure 2) shows the dependent variable is not normal, so the module's decision tree points to Spearman.
 
 ## Data
 
@@ -26,7 +26,7 @@ Test: chosen with the module's decision tree once the distribution of the depend
 2. Open `Analysis.R` and click **Source**, or run `Rscript Analysis.R` from the repository root.
 3. Outputs: Figure 1 (scatterplot) and Figure 2 (histogram) in `figures/`; the console output in `output/Rscript.log`; Tables 1 and 2 as CSV in `output/`.
 
-Base R only: there are no packages to install. Tested with R 4.3.
+Base R only: there are no packages to install. Tested with R 4.3 and R 4.6.
 
 ## Structure
 
@@ -37,8 +37,11 @@ R/            01_load_clean, 02_describe, 03_histogram,
 data/         raw dataset (read-only)
 figures/      figures used in the report (written by the scripts)
 output/       Rscript.log (test output), Table1/Table2 CSVs, git_log.txt (Appendix B)
-report/       report plan, rubric audit, section drafts, final report
 ```
+
+## Result
+
+Spearman's rho = 0.067, p = 0.585, n = 69, so we fail to reject H0 (see `output/Rscript.log`).
 
 ## Team
 
