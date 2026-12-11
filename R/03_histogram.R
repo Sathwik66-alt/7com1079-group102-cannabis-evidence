@@ -13,9 +13,19 @@ hist(interest_k, breaks = seq(0, 5000, by = bin_width),
 axis(1, at = seq(0, 5000, by = 500),
      labels = format(seq(0, 5000, by = 500), big.mark = ","))
 
+# curve
+curve(dnorm(x, mean(interest_k), sd(interest_k)) *
+        bin_width * length(interest_k),
+      from = 0, to = 5000, add = TRUE, col = "blue", lwd = 2)
+
 # labels
 title(main = "Distribution of popular interest in cannabis as a treatment",
       line = 2.6, cex.main = 1.05)
 mtext("69 health conditions; Information is Beautiful dataset, studies to 2018",
       side = 3, line = 1.2, cex = 0.85)
+legend("topright",
+       legend = c("Health conditions per bin",
+                  "Normal curve (same mean and SD)"),
+       pch = c(15, NA), pt.cex = 2, lty = c(NA, 1), lwd = c(NA, 2),
+       col = c("grey80", "blue"), bty = "n")
 invisible(dev.off())
