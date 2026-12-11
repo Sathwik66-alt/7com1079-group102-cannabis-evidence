@@ -1,0 +1,41 @@
+Health conditions: 69 
+
+Popular interest (DV), Google search results:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   3490  193000  412000  456238  524000 4830000 
+Interquartile range: 331,000 
+Outliers above Q3 + 1.5 x IQR (1,020,500): Depression, Multiple Sclerosis (MS)
+
+Evidence score (IV), conditions per score:
+
+ 0  1  2  3  4  5  6 
+ 6 41 13  3  4  2  0 
+
+Conditions and median popular interest per evidence score (Table 2):
+ evidence_score conditions median_interest
+              0          6          611500
+              1         41          367000
+              2         13          336000
+              3          3          491000
+              4          4          493500
+              5          2         2675500
+
+First five rows of the variables used (Table 1):
+                condition evidence_score popular_interest
+                 ADD/ADHD              1           458000
+              Adolescence              0           982000
+ AIDS-related weight loss              4           460000
+                      ALS              2           505000
+              Alzheimer’s              1           524000
+
+	Spearman's rank correlation rho
+
+data:  df$evidence_score and df$popular_interest
+S = 51075, p-value = 0.5847
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+0.06694427 
+
+Spearman's rho = 0.067, p-value = 0.585, n = 69
+p >= 0.05: fail to reject H0.
